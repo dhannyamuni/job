@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Blogspud</string>
+    <string name="google_app_id" translatable="false">1:485598466594:android:4fbf06a3a972addca2f07b</string>
+    <string name="gcm_defaultSenderId" translatable="false">485598466594</string>
+    <string name="default_web_client_id" translatable="false">485598466594-n72adoapn1asrhglk75m91t9ae6hb5sq.apps.googleusercontent.com</string>
+    <string name="project_id" translatable="false">blogx-dbd10</string>
+    <string name="ad_badge_label">Ad</string>
+</resources>

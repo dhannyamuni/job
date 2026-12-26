@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Briefcase Handle -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M43,30h22c1.66,0 3,1.34 3,3v5h-4v-4c0,-0.55 -0.45,-1 -1,-1H45c-0.55,0 -1,0.45 -1,1v4h-4v-5C40,31.34 41.34,30 43,30z" />
+
+    <!-- Left Spine Column (Gradient Cyan to Blue) -->
+    <path
+        android:pathData="M33,37h12c1.66,0 3,1.34 3,3v36c0,1.66 -1.34,3 -3,3H33c-1.66,0 -3,-1.34 -3,-3V40C30,38.34 31.34,37 33,37z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="33"
+                android:startY="37"
+                android:endX="48"
+                android:endY="79"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#00E5FF" />
+                <item android:offset="1.0" android:color="#0284C7" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Top Loop of Stylized B -->
+    <path
+        android:pathData="M45,37h21c5.52,0 10,4.48 10,10c0,5.52 -4.48,10 -10,10H45V37z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="45"
+                android:startY="37"
+                android:endX="76"
+                android:endY="57"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#38BDF8" />
+                <item android:offset="1.0" android:color="#00E5FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Top Loop Cutout -->
+    <path
+        android:fillColor="#09182E"
+        android:pathData="M49,43h15c2.21,0 4,1.79 4,4c0,2.21 -1.79,4 -4,4H49V43z" />
+
+    <!-- Bottom Loop of Stylized B -->
+    <path
+        android:pathData="M45,55h24c6.07,0 11,4.93 11,11c0,6.07 -4.93,11 -11,11H45V55z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="45"
+                android:startY="55"
+                android:endX="80"
+                android:endY="77"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#0284C7" />
+                <item android:offset="1.0" android:color="#38BDF8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Bottom Loop Cutout -->
+    <path
+        android:fillColor="#09182E"
+        android:pathData="M49,61h18c2.76,0 5,2.24 5,5c0,2.76 -2.24,5 -5,5H49V61z" />
+
+    <!-- Center Gold Fastener -->
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M47,53h10c1.1,0 2,0.9 2,2v5c0,1.1 -0.9,2 -2,2H47c-1.1,0 -2,-0.9 -2,-2v-5C45,53.9 45.9,53 47,53z" />
+
+    <!-- Top Right Cyan Sparkle / Talent Star -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M78,31l1.8,4.2l4.2,1.8l-4.2,1.8l-1.8,4.2l-1.8,-4.2l-4.2,-1.8l4.2,-1.8z" />
+</vector>

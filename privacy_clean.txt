@@ -1,0 +1,110 @@
+PRIVACY & DATA PROTECTION
+ Privacy Policy
+ Last Updated: September 16, 2026 | Compliant with DPDP Act, 2023
+
+ 🔒 Privacy Summary:
+ At BlogSpud, we respect your privacy. We collect only the information necessary to connect recruiters and job seekers across Tiruppur’s garment and textile sectors. We do not sell, rent, or trade your personal phone numbers or resumes to third-party telemarketers.
+
+ 1. Introduction & Scope
+ This Privacy Policy explains how BlogSpud (“Website”, “We”, “Our”, or “Us”, accessible at https://blogspud.com/) collects, stores, uses, processes, and protects your personal data when you visit our website, register an employer profile, submit recruitment notices via WhatsApp, or browse employment classifieds.
+
+ By using the Platform, you consent to the collection and use of information in accordance with this Policy and India’s Digital Personal Data Protection Act, 2023 (DPDP Act).
+
+ 2. Information We Collect
+ We collect information in the following ways:
+
+ A. Information Provided Voluntarily by Employers & Recruiters
+
+ Company & Identity Details: Unit name, trade name, factory address, city, district, and postal code.
+
+ Contact Details: Authorized recruiter/HR name, 10-digit Indian mobile number, WhatsApp number, and official email address.
+
+ Hiring Details: Job designation, vacancy count, shift timings, experience required, salary ranges, and job descriptions.
+
+ B. Information Provided Voluntarily by Job Seekers
+
+ Inquiries & Resumes: Name, phone number, email address, educational background, work experience, and any CV/biodata submitted through contact or application forms.
+
+ C. Information Collected Automatically
+
+ Technical & Usage Data: IP address, device type, browser version, operating system, pages viewed, time spent on listings, and referral sources.
+
+ D. WhatsApp & Communication Data
+
+ Hiring flyer images, circular texts, or voice notes sent directly to our official WhatsApp job desk for parsing and publication.
+
+ 3. How We Use Your Information
+ We use the collected information strictly for legitimate operational purposes:
+
+ Facilitating Recruitment: Publishing verified job notices with recruiter contact details so job seekers can connect directly via phone or walk-in.
+
+ Content Moderation & Safety: Screening notices against registration fee scams, fraudulent work-from-home offers, task scams, and adult content.
+
+ Location & Category Mapping: Classifying posts accurately into textile subcategories (Merchandising, QC, Cutting, Tailoring, Dyeing) and local hubs (SIDCO, Netaji Apparel Park, Arulpuram).
+
+ Communications: Sending publishing confirmations, security alerts, and customer support responses via WhatsApp or email.
+
+ SEO & Visibility: Generating optimized job listing schema (Schema.org JobPosting) to help vacancies appear on Google Jobs and local search queries.
+
+ 4. Public Display of Employer Contact Details
+ Please note: When an employer submits a recruitment circular, the designated contact phone number, company name, and physical factory address are published publicly on the job listing page so that candidates can apply directly.
+
+ Employers should only provide official telephone numbers and contact addresses intended for public candidate communication.
+
+ 5. Disclosure of Data to Third Parties
+ We do not sell, barter, or lease personal information. Data is only shared under specific operational circumstances:
+
+ Service Providers: Trusted technical partners managing server hosting, CloudPanel infrastructure, and official WhatsApp Business API gateways, bound by strict confidentiality.
+
+ Legal Compliance: If required by Indian judicial authorities, cybercrime departments, or statutory law enforcement orders under applicable Indian legislation.
+
+ 6. Cookies & Analytics
+ BlogSpud uses standard browser cookies to:
+
+ Keep user sessions active and remember preferences.
+
+ Monitor site performance and traffic analytics (e.g., Google Analytics).
+
+ Serve relevant contextual advertisements (e.g., Google AdSense), which may use cookies to serve ads based on prior visits.
+
+ You can choose to disable or block cookies through your individual browser settings without affecting core browsing on BlogSpud.
+
+ 7. Data Security & Storage
+ In accordance with the Information Technology (Reasonable Security Practices and Procedures) Rules, 2011, we implement technical and organizational security controls:
+
+ Encryption: SSL/TLS (HTTPS) encryption across the entire website for secure data transmission.
+
+ Infrastructure Hardening: Firewalls, automated rate limiting, and brute-force protection on server endpoints.
+
+ Access Controls: Restricted administrative access limited strictly to authorized operations personnel.
+
+ 8. Your Rights as a Data Principal (DPDP Act, 2023)
+ Under India’s Digital Personal Data Protection Act, 2023, you have the right to:
+
+ Right to Access: Request a summary of the personal data held about you.
+
+ Right to Correction: Update or rectify outdated, inaccurate, or incomplete contact details.
+
+ Right to Erasure (De-listing): Request the removal of expired job vacancies or employer profiles.
+
+ Right to Withdraw Consent: Revoke consent for communications or alerts at any time.
+
+ To exercise any of these rights, email your request to hello@blogspud.com.
+
+ 9. Data Retention Period
+ Job postings are automatically set to expire after 30 days from the date of publication. Once expired, listings are archived or permanently removed from public search indexes unless renewed by the employer.
+
+ 10. Grievance Officer & Contact Information
+ In compliance with the Information Technology Act, 2000 and the DPDP Act, 2023, the details of our Grievance Redressal Officer are as follows:
+
+ Attention: Grievance Redressal Officer
+
+ Platform: BlogSpud (blogspud.com)
+
+ Official Email: hello@blogspud.com
+
+ WhatsApp Support: +91 7667966888
+
+ Address: Tiruppur, Tamil Nadu — 641607, India
+
+ Grievance requests will be acknowledged within 24 hours and redressed within 15 working days.

@@ -1,0 +1,6 @@
+{
+  "name": "Blogspud",
+  "description": "Job portal app connecting employers, candidates, and job listings powered exclusively by blogspud.com WordPress REST API endpoints.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
