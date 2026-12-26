@@ -115,11 +115,40 @@ class MainActivity : ComponentActivity() {
         handleNotificationIntent(intent)
     }
 
+    companion object {
+        private val ALLOWED_STATIC_ROUTES = setOf(
+            "home_tab",
+            "all_jobs_tab",
+            "saved_tab",
+            "my_activity_tab",
+            "premium_tab",
+            "profile_tab",
+            "profile",
+            "jobs_tab",
+            "employers_tab",
+            "candidates_tab",
+            "notifications",
+            "settings",
+            "terms_and_conditions",
+            "privacy_policy",
+            "about",
+            "auth"
+        )
+
+        private val DYNAMIC_ROUTE_REGEX = Regex("^(job_detail|employer_detail|candidate_detail|apply_job)/[1-9][0-9]*$")
+
+        internal fun isAllowedNavigationRoute(route: String?): Boolean {
+            if (route.isNullOrBlank()) return false
+            val trimmed = route.trim()
+            return trimmed in ALLOWED_STATIC_ROUTES || DYNAMIC_ROUTE_REGEX.matches(trimmed)
+        }
+    }
+
     private fun handleNotificationIntent(intent: Intent?) {
         if (intent == null) return
-        val route = intent.getStringExtra(NotificationHelper.EXTRA_ROUTE)
+        val route = intent.getStringExtra(NotificationHelper.EXTRA_ROUTE)?.trim()
         val jobId = intent.getLongExtra(NotificationHelper.EXTRA_JOB_ID, -1L)
-        if (!route.isNullOrBlank()) {
+        if (isAllowedNavigationRoute(route)) {
             pendingNotificationRoute = route
         } else if (jobId > 0) {
             pendingNotificationRoute = "job_detail/$jobId"

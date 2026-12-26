@@ -83,14 +83,15 @@ object RewardedAdHelper {
         onAdDismissed: () -> Unit = {},
         onAdFailed: (String) -> Unit = {}
     ) {
-        if (activity == null || activity.isFinishing) {
+        if (activity == null || activity.isFinishing || activity.isDestroyed) {
             onAdFailed("Activity is invalid or finishing")
             return
         }
 
+        val appContext = activity.applicationContext
         val currentAd = rewardedAd
         if (currentAd == null) {
-            preload(activity)
+            preload(appContext)
             onAdFailed("Video sponsor is currently buffering. Please try again in a moment.")
             return
         }
@@ -100,14 +101,14 @@ object RewardedAdHelper {
         currentAd.fullScreenContentCallback = object : FullScreenContentCallback() {
             override fun onAdDismissedFullScreenContent() {
                 rewardedAd = null
-                preload(activity)
+                preload(appContext)
                 onAdDismissed()
             }
 
             override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                 Log.w(TAG, "Rewarded ad failed to show: ${adError.message}")
                 rewardedAd = null
-                preload(activity)
+                preload(appContext)
                 onAdFailed(adError.message)
             }
 
@@ -127,7 +128,7 @@ object RewardedAdHelper {
         } catch (e: Throwable) {
             Log.e(TAG, "Exception showing rewarded ad", e)
             rewardedAd = null
-            preload(activity)
+            preload(appContext)
             onAdFailed(e.message ?: "Failed to display rewarded ad")
         }
     }

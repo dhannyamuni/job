@@ -101,19 +101,22 @@ object InterstitialAdHelper {
         val isFrequencyAllowed = timeSinceLast >= MIN_INTERVAL_BETWEEN_ADS_MS
         val isNaturalBreak = (count % 3 == 0)
 
-        if (isNaturalBreak && isFrequencyAllowed && currentAd != null && activity != null && !activity.isFinishing) {
+        val canShow = isNaturalBreak && isFrequencyAllowed && currentAd != null &&
+            activity != null && !activity.isFinishing && !activity.isDestroyed
+        if (canShow) {
+            val appContext = activity.applicationContext
             currentAd.fullScreenContentCallback = object : FullScreenContentCallback() {
                 override fun onAdDismissedFullScreenContent() {
                     interstitialAd = null
                     lastAdShownTimestamp = System.currentTimeMillis()
-                    activity.let { preload(it) }
+                    preload(appContext)
                     onProceed()
                 }
 
                 override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                     Log.w(TAG, "Failed to show interstitial: ${adError.message}")
                     interstitialAd = null
-                    activity.let { preload(it) }
+                    preload(appContext)
                     onProceed()
                 }
 
@@ -127,12 +130,12 @@ object InterstitialAdHelper {
             } catch (e: Throwable) {
                 Log.e(TAG, "Error displaying interstitial ad", e)
                 interstitialAd = null
-                activity.let { preload(it) }
+                preload(appContext)
                 onProceed()
             }
         } else {
             // Ad not ready or frequency cooldown active: proceed without blocking user
-            activity?.let { preload(it) }
+            activity?.applicationContext?.let { preload(it) }
             onProceed()
         }
     }
@@ -145,18 +148,21 @@ object InterstitialAdHelper {
         val timeSinceLast = now - lastAdShownTimestamp
 
         val currentAd = interstitialAd
-        if (timeSinceLast >= MIN_INTERVAL_BETWEEN_ADS_MS && currentAd != null && activity != null && !activity.isFinishing) {
+        val canShow = timeSinceLast >= MIN_INTERVAL_BETWEEN_ADS_MS && currentAd != null &&
+            activity != null && !activity.isFinishing && !activity.isDestroyed
+        if (canShow) {
+            val appContext = activity.applicationContext
             currentAd.fullScreenContentCallback = object : FullScreenContentCallback() {
                 override fun onAdDismissedFullScreenContent() {
                     interstitialAd = null
                     lastAdShownTimestamp = System.currentTimeMillis()
-                    activity.let { preload(it) }
+                    preload(appContext)
                     onProceed()
                 }
 
                 override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                     interstitialAd = null
-                    activity.let { preload(it) }
+                    preload(appContext)
                     onProceed()
                 }
 
@@ -169,11 +175,11 @@ object InterstitialAdHelper {
                 currentAd.show(activity)
             } catch (e: Throwable) {
                 interstitialAd = null
-                activity.let { preload(it) }
+                preload(appContext)
                 onProceed()
             }
         } else {
-            activity?.let { preload(it) }
+            activity?.applicationContext?.let { preload(it) }
             onProceed()
         }
     }

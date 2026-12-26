@@ -55,7 +55,7 @@ class BlogspudApplication : Application(), ImageLoaderFactory {
             val existingToken = prefs.getString(BlogspudFirebaseMessagingService.PREF_FCM_TOKEN, null)
             if (!existingToken.isNullOrBlank()) {
                 BlogspudFirebaseMessagingService.subscribeToTopics(this)
-            } else {
+            } else if (BuildConfig.DEBUG) {
                 android.util.Log.d("BlogspudApplication", "FCM token not yet assigned; deferring registration until available.")
             }
         } catch (e: Throwable) {
@@ -65,19 +65,23 @@ class BlogspudApplication : Application(), ImageLoaderFactory {
 
     /**
      * Initializes the Google Mobile Ads SDK on a background thread as recommended,
-     * configures test device IDs for emulators and development, and preloads initial ads.
+     * configures test device IDs only in debug builds, and preloads initial ads.
      */
     fun initializeGoogleMobileAds() {
-        java.util.concurrent.Executors.newSingleThreadExecutor().execute {
+        val executor = java.util.concurrent.Executors.newSingleThreadExecutor()
+        executor.execute {
             try {
-                // Configure test devices to ensure safe testing on emulators and test devices
-                val requestConfig = com.google.android.gms.ads.RequestConfiguration.Builder()
-                    .setTestDeviceIds(listOf(com.google.android.gms.ads.AdRequest.DEVICE_ID_EMULATOR))
+                // Only register emulator test device ID in debug builds
+                val requestConfigBuilder = com.google.android.gms.ads.RequestConfiguration.Builder()
                     .setPublisherPrivacyPersonalizationState(
                         com.google.android.gms.ads.RequestConfiguration.PublisherPrivacyPersonalizationState.DISABLED
                     )
-                    .build()
-                com.google.android.gms.ads.MobileAds.setRequestConfiguration(requestConfig)
+                if (BuildConfig.DEBUG) {
+                    requestConfigBuilder.setTestDeviceIds(
+                        listOf(com.google.android.gms.ads.AdRequest.DEVICE_ID_EMULATOR)
+                    )
+                }
+                com.google.android.gms.ads.MobileAds.setRequestConfiguration(requestConfigBuilder.build())
 
                 // Disable mediation adapters since BlogSpud uses direct AdMob ad units exclusively;
                 // this prevents mediation adapters from attempting to bind unavailable measurement services on emulators
@@ -85,15 +89,19 @@ class BlogspudApplication : Application(), ImageLoaderFactory {
 
                 // Initialize Google Mobile Ads SDK
                 com.google.android.gms.ads.MobileAds.initialize(this) { status ->
-                    android.util.Log.d(
-                        "BlogspudApplication",
-                        "Google Mobile Ads SDK initialized successfully. Adapters: ${status.adapterStatusMap.keys}"
-                    )
-                    // Preload interstitial ad using configured test ad unit
+                    if (BuildConfig.DEBUG) {
+                        android.util.Log.d(
+                            "BlogspudApplication",
+                            "Google Mobile Ads SDK initialized successfully. Adapters: ${status.adapterStatusMap.keys}"
+                        )
+                    }
+                    // Preload interstitial ad
                     InterstitialAdHelper.preload(this)
                 }
             } catch (e: Throwable) {
                 android.util.Log.e("BlogspudApplication", "Error initializing Google Mobile Ads SDK", e)
+            } finally {
+                executor.shutdown()
             }
         }
     }

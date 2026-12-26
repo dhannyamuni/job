@@ -202,7 +202,7 @@ fun PrivacyPolicyScreen(
             // Section 3: Information We Collect
             LegalSection(
                 title = "3. Information We Collect",
-                content = "We collect only information necessary to facilitate employment discovery and candidate applications:\n\n• Candidate Application Details: Full Name, email address, 10-digit telephone/WhatsApp contact number, educational qualifications, total years of work experience, portfolio/resume link, and optional cover message directed to the employer.\n• Employer & Recruiter Details: Company / Mill / Factory name, authorized recruiter contact name, official contact phone number, unit address, district, state, and job description specifications.\n• Technical & Usage Telemetry: Device specifications, operating system version, standard web access timestamps, IP addresses for security logging, and diagnostic crash data."
+                content = "We collect only information necessary to facilitate employment discovery and candidate applications:\n\n• Candidate Application Details: Full Name, email address, 10-digit telephone/WhatsApp contact number, educational qualifications, total years of work experience, portfolio/resume link, and optional cover message directed to the employer.\n• Employer & Recruiter Details: Company / Mill / Factory name, authorized recruiter contact name, official contact phone number, unit address, district, state, and job description specifications.\n• Notification & Local App Data: Push notification token and topic preferences (when Firebase Cloud Messaging is enabled with your POST_NOTIFICATIONS permission), saved bookmarks, and local notification history stored on your device.\n• Technical & SDK Metadata: Device model, operating system version, IP address, and standard network/diagnostic metadata processed when contacting the WordPress API (blogspud.com) or displaying Google AdMob ads."
             )
 
             // Section 4: How We Use Your Information
@@ -226,7 +226,7 @@ fun PrivacyPolicyScreen(
             // Section 7: Data Sharing, Third Parties & Advertising
             LegalSection(
                 title = "7. Data Sharing, Third Parties & Advertising",
-                content = "We uphold strict data minimization standards. We do not sell or trade user personal information.\n\nWe share data exclusively with:\n• Prospective Employers: Delivering your job application details directly to the hiring company.\n• Advertising Partners (Google AdMob): We use the Google Mobile Ads SDK to display non-intrusive banner, native, and rewarded advertisements. AdMob may collect and process pseudonymous identifiers (such as Android Advertising ID, IP address, and general device telemetry) to deliver contextual ads, prevent fraud, and measure ad performance in compliance with Google Play Policies and user consent preferences.\n• Core Infrastructure Providers: Secure web hosting and API servers (WordPress engine at blogspud.com), Cloudflare for secure content delivery and DDoS mitigation, and transactional messaging providers for status notifications.\n• Legal & Law Enforcement: When mandated by applicable Indian law, court order, or cybercrime investigation."
+                content = "We uphold strict data minimization standards. We do not sell or trade user personal information.\n\nWe share or process data exclusively with:\n• Prospective Employers: Delivering your job application details directly to the hiring company via blogspud.com or user-initiated WhatsApp chats (the app only opens WhatsApp with a pre-filled message for you to review before sending).\n• Advertising (Google AdMob): We use the Google Mobile Ads SDK (com.google.android.gms.ads) to display banner, native, interstitial, app-open, and rewarded advertisements. Publisher ad personalization is explicitly disabled in the app (PublisherPrivacyPersonalizationState.DISABLED), and Firebase Analytics, Android Advertising ID (AdID) collection, automatic screen reporting, default consent signals, and Android Privacy Sandbox AdServices permissions are disabled in AndroidManifest.xml. AdMob may still process standard request metadata (such as IP address and basic device diagnostics) to serve non-personalized/contextual ads and prevent fraud.\n• Push Notifications (Firebase Cloud Messaging): When enabled, FCM uses the Android POST_NOTIFICATIONS permission, stores your device registration token locally, and manages topic subscriptions (such as all_announcements and all_job_alerts) based on your in-app preferences.\n• Core Infrastructure Providers: WordPress REST API hosting at blogspud.com, Cloudflare for secure content delivery and DDoS mitigation, and WhatsApp when you tap to contact a recruiter or job desk.\n• Legal & Law Enforcement: When mandated by applicable Indian law, court order, or cybercrime investigation."
             )
 
             // Section 8: Data Retention
@@ -244,7 +244,7 @@ fun PrivacyPolicyScreen(
             // Section 10: Security Measures
             LegalSection(
                 title = "10. Security Measures",
-                content = "BlogSpud implements robust technical, operational, and organizational security protocols:\n\n• 256-bit TLS/SSL encryption for all data in transit between the mobile application and WordPress servers.\n• Nonce authentication and anti-CSRF tokens for all job application API endpoints.\n• Restricted administrative access controls to candidate dashboards.\n• Continuous monitoring against brute-force attacks and unauthorized data harvesting."
+                content = "BlogSpud implements technical, operational, and organizational security protocols:\n\n• TLS/SSL (HTTPS) encryption for data in transit between the mobile application and blogspud.com WordPress servers.\n• Host-restricted authentication headers so API credentials are never sent to third-party image or ad hosts.\n• Disabled Firebase Analytics collection, AdID collection, automatic screen reporting, and AdServices permissions in the Android manifest.\n• Restricted administrative access controls and monitoring against unauthorized access or automated scraping."
             )
 
             // Section 11: Children's Privacy
@@ -267,11 +267,13 @@ fun PrivacyPolicyScreen(
                     try {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://blogspud.com/privacy-policy/"))
                         context.startActivity(intent)
-                    } catch (_: Exception) {}
+                    } catch (_: Exception) {
+                        Toast.makeText(context, "Unable to open link", Toast.LENGTH_SHORT).show()
+                    }
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(46.dp),
+                    .height(48.dp),
                 shape = RoundedCornerShape(0.dp)
             ) {
                 Icon(

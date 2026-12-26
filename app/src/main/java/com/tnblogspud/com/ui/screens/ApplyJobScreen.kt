@@ -496,7 +496,11 @@ fun ApplyJobScreen(
                             onClick = {
                                 val trimmedName = fullName.trim()
                                 val trimmedEmail = email.trim()
+                                val trimmedResumeUrl = resumeUrl.trim()
                                 val phoneDigits = phone.filter { it.isDigit() }
+                                val isResumeUrlValid = trimmedResumeUrl.isBlank() ||
+                                    trimmedResumeUrl.startsWith("https://", ignoreCase = true) ||
+                                    trimmedResumeUrl.startsWith("http://", ignoreCase = true)
                                 when {
                                     trimmedName.isBlank() || trimmedEmail.isBlank() || phone.isBlank() -> {
                                         localError = "Please complete all required fields (*)."
@@ -506,6 +510,9 @@ fun ApplyJobScreen(
                                     }
                                     phoneDigits.length < 10 -> {
                                         localError = "Please enter a valid 10-digit mobile number."
+                                    }
+                                    !isResumeUrlValid -> {
+                                        localError = "Resume link must start with https:// or http://."
                                     }
                                     job == null -> {
                                         localError = "Job details could not be loaded. Please go back and try again."
@@ -524,7 +531,7 @@ fun ApplyJobScreen(
                                             phone = phone.trim(),
                                             experience = experience,
                                             message = fullMsg,
-                                            resumeUrl = resumeUrl
+                                            resumeUrl = trimmedResumeUrl
                                         ) { success, _ ->
                                             if (success) {
                                                 submitSuccess = true

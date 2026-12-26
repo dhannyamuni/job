@@ -17,8 +17,8 @@ android {
     applicationId = "com.tnblogspud.com"
     minSdk = 24
     targetSdk = 36
-    versionCode = 3029
-    versionName = "3029.0"
+    versionCode = 3030
+    versionName = "3030.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -44,8 +44,12 @@ android {
   buildTypes {
     release {
       isCrunchPngs = false
-      isMinifyEnabled = false
-      isShrinkResources = false
+      isMinifyEnabled = true
+      isShrinkResources = true
+      proguardFiles(
+        getDefaultProguardFile("proguard-android-optimize.txt"),
+        "proguard-rules.pro"
+      )
       val keystorePath = System.getenv("KEYSTORE_PATH")
       if (keystorePath != null && file(keystorePath).exists()) {
         signingConfig = signingConfigs.getByName("release")
@@ -54,8 +58,8 @@ android {
     debug { signingConfig = signingConfigs.getByName("debugConfig") }
   }
   lint {
-    checkReleaseBuilds = false
-    abortOnError = false
+    checkReleaseBuilds = true
+    abortOnError = true
   }
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11
@@ -81,6 +85,10 @@ secrets {
 }
 
 googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN }
+
+ksp {
+  arg("room.schemaLocation", "$projectDir/schemas")
+}
 
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.

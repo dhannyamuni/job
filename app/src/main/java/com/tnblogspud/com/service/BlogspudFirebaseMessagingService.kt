@@ -6,12 +6,14 @@ import android.util.Log
 import com.google.firebase.messaging.FirebaseMessaging
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
+import com.tnblogspud.com.BuildConfig
 import com.tnblogspud.com.data.db.AppDatabase
 import com.tnblogspud.com.data.db.NotificationEntity
 import com.tnblogspud.com.util.NotificationHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
 class BlogspudFirebaseMessagingService : FirebaseMessagingService() {
@@ -64,12 +66,19 @@ class BlogspudFirebaseMessagingService : FirebaseMessagingService() {
 
     override fun onNewToken(token: String) {
         super.onNewToken(token)
-        Log.i(TAG, "Firebase FCM Device Token generated: $token")
+        if (BuildConfig.DEBUG) {
+            Log.d(TAG, "Firebase FCM Device Token refreshed (${token.length} chars)")
+        }
         val prefs = getSharedPreferences("blogspud_prefs", Context.MODE_PRIVATE)
         prefs.edit().putString(PREF_FCM_TOKEN, token).apply()
 
         // Sync token to default topics
         subscribeToTopics(applicationContext)
+    }
+
+    override fun onDestroy() {
+        serviceScope.cancel()
+        super.onDestroy()
     }
 
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
@@ -97,7 +106,10 @@ class BlogspudFirebaseMessagingService : FirebaseMessagingService() {
         val notifId = data["id"] ?: "fcm_${System.currentTimeMillis()}"
         val location = data["location"]
         val companyName = data["company_name"] ?: data["company"]
-        val deepLinkUrl = data["url"] ?: data["deep_link"]
+        val rawDeepLinkUrl = (data["url"] ?: data["deep_link"])?.trim()
+        val deepLinkUrl = rawDeepLinkUrl?.takeIf {
+            it.startsWith("https://", ignoreCase = true) || it.startsWith("http://", ignoreCase = true)
+        }
         val applicationStatus = data["status"]
 
         // 1. Check user preferences per category

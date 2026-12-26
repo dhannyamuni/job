@@ -1,5 +1,7 @@
 package com.tnblogspud.com.util
 
+import com.tnblogspud.com.BuildConfig
+
 /**
  * AdMob Configuration Constants and Unit IDs for Blogspud.
  *
@@ -46,40 +48,43 @@ object AdMobConfig {
 
     /**
      * Flag controlling whether Google's official test ad units are served.
-     * Uses approved production ad unit IDs for live ads.
+     * Effective only in DEBUG builds; release builds always serve production ad unit IDs.
      */
     var useTestAds: Boolean = false
 
+    internal fun shouldServeTestAds(): Boolean = BuildConfig.DEBUG && useTestAds
+
     /**
      * Active Banner Ad Unit ID:
-     * Serves approved production banner ID (or test ID only if explicitly requested).
+     * Serves approved production banner ID (or test ID only in DEBUG when explicitly enabled).
      */
     val bannerAdUnitId: String
-        get() = if (useTestAds) TEST_BANNER_AD_UNIT_ID else BANNER_AD_UNIT_ID
+        get() = if (shouldServeTestAds()) TEST_BANNER_AD_UNIT_ID else BANNER_AD_UNIT_ID
 
     /**
      * Active Interstitial Ad Unit ID:
      * Serves approved production interstitial ID.
      */
     val interstitialAdUnitId: String
-        get() = if (useTestAds) TEST_INTERSTITIAL_AD_UNIT_ID else INTERSTITIAL_AD_UNIT_ID
+        get() = if (shouldServeTestAds()) TEST_INTERSTITIAL_AD_UNIT_ID else INTERSTITIAL_AD_UNIT_ID
 
     /**
      * Active Rewarded Ad Unit ID:
      * Serves approved production rewarded ID.
      */
     val rewardedAdUnitId: String
-        get() = if (useTestAds) TEST_REWARDED_AD_UNIT_ID else REWARDED_AD_UNIT_ID
+        get() = if (shouldServeTestAds()) TEST_REWARDED_AD_UNIT_ID else REWARDED_AD_UNIT_ID
 
     /**
      * Active Native Ad Unit IDs
      */
     val nativeFeedAdUnitId: String
-        get() = if (useTestAds) TEST_NATIVE_AD_UNIT_ID else NATIVE_FEED_AD_UNIT_ID
+        get() = if (shouldServeTestAds()) TEST_NATIVE_AD_UNIT_ID else NATIVE_FEED_AD_UNIT_ID
 
     val nativeListDetailAdUnitId: String
-        get() = if (useTestAds) TEST_NATIVE_AD_UNIT_ID else NATIVE_LIST_DETAIL_AD_UNIT_ID
+        get() = if (shouldServeTestAds()) TEST_NATIVE_AD_UNIT_ID else NATIVE_LIST_DETAIL_AD_UNIT_ID
 
     val appOpenAdUnitId: String
-        get() = if (useTestAds) TEST_APP_OPEN_AD_UNIT_ID else APP_OPEN_AD_UNIT_ID
+        get() = if (shouldServeTestAds()) TEST_APP_OPEN_AD_UNIT_ID else APP_OPEN_AD_UNIT_ID
 }
+

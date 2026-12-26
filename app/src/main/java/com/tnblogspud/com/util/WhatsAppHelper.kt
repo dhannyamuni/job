@@ -53,6 +53,12 @@ object WhatsAppHelper {
         phoneNumber: String = WHATSAPP_PHONE_CLEAN,
         message: String = JOB_POSTING_TEMPLATE
     ) {
+        val sanitizedPhone = RecruiterContactHelper.formatToInternationalWhatsAppNumber(phoneNumber)
+        if (sanitizedPhone == null) {
+            Toast.makeText(context, "Invalid WhatsApp contact number", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         val encodedText = try {
             URLEncoder.encode(message, "UTF-8").replace("+", "%20")
         } catch (e: Exception) {
@@ -60,7 +66,7 @@ object WhatsAppHelper {
         }
 
         // 1. Try WhatsApp direct deep link
-        val deepLinkUri = Uri.parse("whatsapp://send?phone=$phoneNumber&text=$encodedText")
+        val deepLinkUri = Uri.parse("whatsapp://send?phone=$sanitizedPhone&text=$encodedText")
         val appIntent = Intent(Intent.ACTION_VIEW, deepLinkUri).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK
         }
@@ -82,7 +88,7 @@ object WhatsAppHelper {
         }
 
         // 2. Official WhatsApp Web / Universal Link fallback
-        val webUri = Uri.parse("https://api.whatsapp.com/send?phone=$phoneNumber&text=$encodedText")
+        val webUri = Uri.parse("https://api.whatsapp.com/send?phone=$sanitizedPhone&text=$encodedText")
         val webIntent = Intent(Intent.ACTION_VIEW, webUri).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK
         }
@@ -92,7 +98,7 @@ object WhatsAppHelper {
         } catch (browserEx: Exception) {
             // 3. Alternate wa.me short link fallback
             try {
-                val waMeUri = Uri.parse("https://wa.me/$phoneNumber?text=$encodedText")
+                val waMeUri = Uri.parse("https://wa.me/$sanitizedPhone?text=$encodedText")
                 val waMeIntent = Intent(Intent.ACTION_VIEW, waMeUri).apply {
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK
                 }

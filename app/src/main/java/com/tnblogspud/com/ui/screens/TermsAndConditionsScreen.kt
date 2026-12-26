@@ -250,11 +250,13 @@ fun TermsAndConditionsScreen(
                     try {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://blogspud.com/terms/"))
                         context.startActivity(intent)
-                    } catch (_: Exception) {}
+                    } catch (_: Exception) {
+                        Toast.makeText(context, "Unable to open link", Toast.LENGTH_SHORT).show()
+                    }
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(46.dp),
+                    .height(48.dp),
                 shape = RoundedCornerShape(0.dp)
             ) {
                 Icon(

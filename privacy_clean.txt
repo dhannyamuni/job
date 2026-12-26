@@ -58,16 +58,18 @@ PRIVACY & DATA PROTECTION
 
  Legal Compliance: If required by Indian judicial authorities, cybercrime departments, or statutory law enforcement orders under applicable Indian legislation.
 
- 6. Cookies & Analytics
- BlogSpud uses standard browser cookies to:
+ 6. Mobile App SDKs, Push Notifications & Advertising
+ In the BlogSpud Android application (com.tnblogspud.com), we follow data minimization practices:
 
- Keep user sessions active and remember preferences.
+ Google AdMob (Advertising): The app integrates the Google Mobile Ads SDK (com.google.android.gms.ads) to display banner, native, interstitial, app-open, and rewarded ads. Publisher ad personalization is disabled (PublisherPrivacyPersonalizationState.DISABLED), and AdMob processes only standard request metadata (such as IP address and basic diagnostics) to serve non-personalized/contextual ads and prevent fraud.
 
- Monitor site performance and traffic analytics (e.g., Google Analytics).
+ Disabled Analytics & AdID Flags: Firebase Analytics collection, Google Analytics AdID collection, automatic screen reporting, default ad/analytics consent signals, and Android Privacy Sandbox AdServices permissions (ACCESS_ADSERVICES_*) are explicitly disabled/removed in AndroidManifest.xml. The Android app does not use Google Analytics or Google AdSense.
 
- Serve relevant contextual advertisements (e.g., Google AdSense), which may use cookies to serve ads based on prior visits.
+ Firebase Cloud Messaging (Push Notifications): With your POST_NOTIFICATIONS permission on Android 13+, FCM generates a device registration token stored locally on your device (blogspud_prefs) and manages topic subscriptions (all_announcements, all_job_alerts) based on your in-app settings. Auto-init is disabled by default.
 
- You can choose to disable or block cookies through your individual browser settings without affecting core browsing on BlogSpud.
+ WordPress API & WhatsApp Contact Handling: Job listings, employer profiles, and applications are fetched from or submitted to https://blogspud.com/wp-json/wp/v2/. Tapping a WhatsApp contact button opens WhatsApp (or api.whatsapp.com / wa.me) with a pre-filled message for your review; the app never sends messages automatically.
+
+ You can manage notification permissions in Android Settings or disable optional cookies in your web browser when visiting blogspud.com.
 
  7. Data Security & Storage
  In accordance with the Information Technology (Reasonable Security Practices and Procedures) Rules, 2011, we implement technical and organizational security controls:

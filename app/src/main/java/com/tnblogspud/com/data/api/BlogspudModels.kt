@@ -708,6 +708,71 @@ object WpParserUtils {
         return isHttp && trimmed.length > 8 && !trimmed.contains(" ") && !trimmed.contains("@")
     }
 
+    private val PLACEHOLDER_EMPLOYER_NAMES = setOf(
+        "join our team",
+        "we are hiring",
+        "hiring now",
+        "urgent hiring",
+        "open positions",
+        "open position",
+        "urgent opening",
+        "job details",
+        "immediate requirement",
+        "vacancy",
+        "vacancies",
+        "n/a"
+    )
+
+    private val EMPLOYER_TABLE_REGEX = Regex(
+        """<t[hd][^>]*>\s*(?:Employer|Company(?:\s*Name)?)\s*</t[hd]>\s*<td[^>]*>(.*?)</td>""",
+        setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)
+    )
+
+    private val EMPLOYER_QUICK_ANSWER_REGEX = Regex(
+        """Quick Answer:\s*</strong>\s*([^<]+?)\s+is\s+hiring""",
+        setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)
+    )
+
+    private val EMPLOYER_STRONG_LABEL_REGEX = Regex(
+        """<(?:strong|b)>\s*(?:Employer|Company)(?:\s*Name)?\s*[:\-]?\s*</(?:strong|b)>\s*[:\-]?\s*([^<\n]+)""",
+        setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)
+    )
+
+    private val EMPLOYER_JSON_LD_REGEX = Regex(
+        """"hiringOrganization"\s*:\s*\{[^}]*"name"\s*:\s*"([^"]+)"""",
+        setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)
+    )
+
+    fun isPlaceholderEmployerName(rawName: String?): Boolean {
+        val decoded = parseHtmlToPlainText(rawName).trim()
+        if (decoded.isBlank()) return true
+        val normalized = decoded.trimEnd('!', '.', ':', ' ').lowercase()
+        return normalized.isBlank() || normalized in PLACEHOLDER_EMPLOYER_NAMES
+    }
+
+    /**
+     * Extracts the job-specific employer name from the listing's own HTML body or JSON-LD block.
+     * Needed because WordPress `metas._job_employer_name` can return a stale/author-level
+     * employer profile shared across multiple unrelated jobs.
+     */
+    fun extractEmployerNameFromContent(contentHtml: String?): String? {
+        if (contentHtml.isNullOrBlank()) return null
+
+        val candidates = sequenceOf(
+            EMPLOYER_TABLE_REGEX.find(contentHtml)?.groupValues?.getOrNull(1),
+            EMPLOYER_QUICK_ANSWER_REGEX.find(contentHtml)?.groupValues?.getOrNull(1),
+            EMPLOYER_STRONG_LABEL_REGEX.find(contentHtml)?.groupValues?.getOrNull(1),
+            EMPLOYER_JSON_LD_REGEX.find(contentHtml)?.groupValues?.getOrNull(1)
+                ?.replace("\\u0026", "&")
+                ?.replace("\\/", "/")
+                ?.replace("\\\"", "\"")
+        )
+
+        return candidates
+            .map { parseHtmlToPlainText(it).trim().trimEnd(':') }
+            .firstOrNull { !isPlaceholderEmployerName(it) }
+    }
+
     fun isValidWebOrMailUrl(str: String?): Boolean {
         if (str.isNullOrBlank()) return false
         val trimmed = str.trim()
@@ -723,3 +788,4 @@ object WpParserUtils {
         return false
     }
 }
+

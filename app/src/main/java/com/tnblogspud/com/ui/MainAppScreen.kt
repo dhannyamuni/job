@@ -19,7 +19,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Assignment
+import androidx.compose.material.icons.automirrored.filled.Assignment
+import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Business
@@ -34,7 +35,6 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material.icons.outlined.AccountCircle
-import androidx.compose.material.icons.outlined.Assignment
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Business
@@ -146,8 +146,8 @@ sealed class BottomNavItem(
     data object MyActivity : BottomNavItem(
         route = "my_activity_tab",
         title = "My Activity",
-        selectedIcon = Icons.Filled.Assignment,
-        unselectedIcon = Icons.Outlined.Assignment,
+        selectedIcon = Icons.AutoMirrored.Filled.Assignment,
+        unselectedIcon = Icons.AutoMirrored.Outlined.Assignment,
         testTag = "nav_my_activity_tab"
     )
 
@@ -309,7 +309,7 @@ fun MainAppScreen(
                     NavigationDrawerItem(
                         icon = {
                             Icon(
-                                imageVector = if (currentRoute == BottomNavItem.MyActivity.route) Icons.Filled.Assignment else Icons.Outlined.Assignment,
+                                imageVector = if (currentRoute == BottomNavItem.MyActivity.route) Icons.AutoMirrored.Filled.Assignment else Icons.AutoMirrored.Outlined.Assignment,
                                 contentDescription = "My Activity"
                             )
                         },

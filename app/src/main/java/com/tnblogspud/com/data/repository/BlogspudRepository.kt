@@ -1343,12 +1343,11 @@ class BlogspudRepository(
     }
 
     private fun normalizeEmployerName(rawName: String?): String {
-        val decoded = WpParserUtils.parseHtmlToPlainText(rawName).trim()
-        if (decoded.isBlank()) return "Direct Employer"
-        val normalized = decoded.trimEnd('!', '.', ' ').lowercase()
-        return when (normalized) {
-            "join our team", "we are hiring", "hiring now", "urgent hiring" -> "Direct Employer"
-            else -> decoded
+        val decoded = WpParserUtils.parseHtmlToPlainText(rawName).trim().trimEnd(':')
+        return if (WpParserUtils.isPlaceholderEmployerName(decoded)) {
+            "Direct Employer"
+        } else {
+            decoded
         }
     }
 
@@ -1415,10 +1414,16 @@ class BlogspudRepository(
             dto.metas?.get("_job_verified") == "1" ||
             (!dto.employerId.isNullOrBlank() && dto.employerId != "0"))
 
-        val rawCompany = dto.companyName?.ifBlank { null }
-            ?: (dto.meta?.get("_company_name") as? String)?.ifBlank { null }
-            ?: (dto.metas?.get("_company_name") as? String)?.ifBlank { null }
-            ?: (dto.metas?.get("_job_employer_name") as? String)?.ifBlank { null }
+        val explicitCompany = listOf(
+            dto.companyName,
+            dto.meta?.get("_company_name") as? String,
+            dto.metas?.get("_company_name") as? String
+        ).firstOrNull { !WpParserUtils.isPlaceholderEmployerName(it) }
+
+        val contentCompany = WpParserUtils.extractEmployerNameFromContent(rawContent)
+        val fallbackMetaCompany = (dto.metas?.get("_job_employer_name") as? String)?.ifBlank { null }
+
+        val rawCompany = explicitCompany ?: contentCompany ?: fallbackMetaCompany
         val company = normalizeEmployerName(rawCompany)
 
         val allTerms = dto.embedded?.terms?.flatten() ?: emptyList()

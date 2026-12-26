@@ -81,7 +81,7 @@ object AppOpenAdHelper {
      * Shows the App Open ad if available and outside the cooldown period.
      */
     fun showAdIfAvailable(activity: Activity?, onAdDismissed: () -> Unit = {}) {
-        if (activity == null || isShowingAd.get()) {
+        if (activity == null || activity.isFinishing || activity.isDestroyed || isShowingAd.get()) {
             onAdDismissed()
             return
         }
@@ -92,9 +92,10 @@ object AppOpenAdHelper {
             return
         }
 
+        val appContext = activity.applicationContext
         val ad = appOpenAd
         if (!isAdAvailable() || ad == null) {
-            preload(activity)
+            preload(appContext)
             onAdDismissed()
             return
         }
@@ -104,7 +105,7 @@ object AppOpenAdHelper {
                 appOpenAd = null
                 isShowingAd.set(false)
                 lastShownTime = System.currentTimeMillis()
-                preload(activity)
+                preload(appContext)
                 onAdDismissed()
             }
 
@@ -112,7 +113,7 @@ object AppOpenAdHelper {
                 appOpenAd = null
                 isShowingAd.set(false)
                 Log.w(TAG, "App Open ad failed to show: ${adError.message}")
-                preload(activity)
+                preload(appContext)
                 onAdDismissed()
             }
 

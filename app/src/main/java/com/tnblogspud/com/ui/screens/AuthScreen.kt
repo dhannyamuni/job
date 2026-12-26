@@ -1,5 +1,6 @@
 package com.tnblogspud.com.ui.screens
 
+import android.util.Patterns
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -92,7 +93,6 @@ fun AuthScreen(
     var regPassword by remember { mutableStateOf("") }
     var regExperienceOrCompany by remember { mutableStateOf("") }
     var regError by remember { mutableStateOf<String?>(null) }
-    var regSuccess by remember { mutableStateOf<String?>(null) }
 
     Column(
         modifier = modifier
@@ -219,7 +219,7 @@ fun AuthScreen(
                         onClick = { selectedRole = "Candidate" },
                         modifier = Modifier
                             .weight(1f)
-                            .height(44.dp)
+                            .height(48.dp)
                             .testTag("tab_role_candidate"),
                         shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.buttonColors(
@@ -236,7 +236,7 @@ fun AuthScreen(
                         onClick = { selectedRole = "Employer" },
                         modifier = Modifier
                             .weight(1f)
-                            .height(44.dp)
+                            .height(48.dp)
                             .testTag("tab_role_employer"),
                         shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.buttonColors(
@@ -334,11 +334,14 @@ fun AuthScreen(
 
                                 Button(
                                     onClick = {
-                                        if (loginEmail.isBlank()) {
+                                        val trimmedEmail = loginEmail.trim()
+                                        if (trimmedEmail.isBlank()) {
                                             loginError = "Please enter your email address."
+                                        } else if (!Patterns.EMAIL_ADDRESS.matcher(trimmedEmail).matches()) {
+                                            loginError = "Please enter a valid email address."
                                         } else {
                                             loginError = null
-                                            viewModel.login(email = loginEmail, role = selectedRole)
+                                            viewModel.login(email = trimmedEmail, role = selectedRole)
                                         }
                                     },
                                     modifier = Modifier
@@ -372,7 +375,7 @@ fun AuthScreen(
                                                 role = "Candidate"
                                             )
                                         },
-                                        modifier = Modifier.weight(1f).height(38.dp),
+                                        modifier = Modifier.weight(1f).height(48.dp),
                                         shape = RoundedCornerShape(6.dp)
                                     ) {
                                         Text("Demo Candidate", fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
@@ -386,7 +389,7 @@ fun AuthScreen(
                                                 role = "Employer"
                                             )
                                         },
-                                        modifier = Modifier.weight(1f).height(38.dp),
+                                        modifier = Modifier.weight(1f).height(48.dp),
                                         shape = RoundedCornerShape(6.dp)
                                     ) {
                                         Text("Demo Employer", fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
@@ -477,17 +480,21 @@ fun AuthScreen(
 
                                 Button(
                                     onClick = {
-                                        if (regName.isBlank() || regEmail.isBlank()) {
+                                        val trimmedName = regName.trim()
+                                        val trimmedEmail = regEmail.trim()
+                                        if (trimmedName.isBlank() || trimmedEmail.isBlank()) {
                                             regError = "Please enter your name and email."
+                                        } else if (!Patterns.EMAIL_ADDRESS.matcher(trimmedEmail).matches()) {
+                                            regError = "Please enter a valid email address."
                                         } else {
                                             regError = null
                                             viewModel.register(
-                                                name = regName,
-                                                email = regEmail,
-                                                phone = regPhone,
+                                                name = trimmedName,
+                                                email = trimmedEmail,
+                                                phone = regPhone.trim(),
                                                 role = selectedRole,
-                                                experience = if (selectedRole == "Candidate") regExperienceOrCompany else "",
-                                                company = if (selectedRole == "Employer") regExperienceOrCompany else ""
+                                                experience = if (selectedRole == "Candidate") regExperienceOrCompany.trim() else "",
+                                                company = if (selectedRole == "Employer") regExperienceOrCompany.trim() else ""
                                             )
                                         }
                                     },

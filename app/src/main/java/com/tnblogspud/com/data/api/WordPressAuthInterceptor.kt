@@ -45,6 +45,13 @@ class WordPressAuthInterceptor(
         }
     }
 
+    private fun isTrustedBlogspudHost(request: okhttp3.Request): Boolean {
+        val url = request.url
+        if (!url.scheme.equals("https", ignoreCase = true)) return false
+        val host = url.host.lowercase()
+        return host == "blogspud.com" || host.endsWith(".blogspud.com")
+    }
+
     override fun intercept(chain: Interceptor.Chain): Response {
         val originalRequest = chain.request()
         val existingAccept = originalRequest.header("Accept")
@@ -54,9 +61,12 @@ class WordPressAuthInterceptor(
             .header("Accept", existingAccept ?: "application/json, text/plain, */*")
             .header("Accept-Language", "en-US,en;q=0.9")
 
-        // Only append Authorization if explicitly configured and not already set on the request
+        // Only append Authorization for HTTPS requests to blogspud.com hosts
         val authHeader = cachedAuthHeader
-        if (originalRequest.header("Authorization") == null && authHeader != null) {
+        val shouldAttachAuth = originalRequest.header("Authorization") == null &&
+            authHeader != null &&
+            isTrustedBlogspudHost(originalRequest)
+        if (shouldAttachAuth) {
             requestBuilder.header("Authorization", authHeader)
         }
 
@@ -64,7 +74,7 @@ class WordPressAuthInterceptor(
 
         // If server returns 401 Unauthorized or 403 Forbidden with our auth header,
         // clear the rejected credentials so future requests don't fail, and retry publicly.
-        if ((response.code == 401 || response.code == 403) && authHeader != null && originalRequest.header("Authorization") == null) {
+        if ((response.code == 401 || response.code == 403) && shouldAttachAuth) {
             clearCredentials()
             response.close()
             val unauthenticatedRequest = originalRequest.newBuilder()
